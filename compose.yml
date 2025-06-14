@@ -1,0 +1,37 @@
+version: "3.8"
+
+services:
+    genui-test:
+        build:
+            context: .
+            target: test
+        env_file:
+        - ./envs/test.env
+        ports:
+            - "5678:5678"
+
+    genui-dev:
+        build:
+            context: .
+            target: dev
+        env_file:
+        - ./envs/.env
+        ports:
+            - "5678:5678"
+            - "${GENUI_PORT}:${GENUI_PORT}"
+
+    genui-prod:
+        build:
+            context: .
+            target: prod
+        ports:
+            - "${GENUI_PORT}:${GENUI_PORT}"
+        restart: unless-stopped
+
+    frontend:
+        build:
+            context: ./demo
+        ports:
+            - "3000:3000"
+        environment:
+            - REACT_APP_API_URL=http://genui-prod:8000

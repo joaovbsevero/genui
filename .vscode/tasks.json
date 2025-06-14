@@ -1,0 +1,19 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "docker-dev-connection",
+            "type": "shell",
+            "command": "docker compose --env-file envs/.env up --build genui-dev",
+            "problemMatcher": [],
+            "isBackground": true,
+        },
+        {
+            "label": "docker-test-connection",
+            "type": "shell",
+            "command": "docker compose --env-file envs/test.env up --build genui-test",
+            "problemMatcher": [],
+            "isBackground": true,
+        }
+    ]
+}

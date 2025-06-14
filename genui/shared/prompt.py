@@ -1,4 +1,3 @@
-import logging
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any, Literal, Sequence
@@ -70,7 +69,6 @@ class Prompt:
         enable_async: bool = False,
     ):
         if cls._env:
-            logging.warning("Called `setup` with environment already configured")
             return
 
         cls._env = Environment(

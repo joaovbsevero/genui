@@ -4,17 +4,12 @@ from agents import Agent, Runner
 
 from genui.shared.prompt import Prompt
 
+from .schemas import HTMLContext, OutputSchema
+from .utils import render_component
 
-async def generate_content(html_page: str, instructions: str, context: str) -> str:
+
+async def generate_content(html_page: str, instructions: str, context: dict) -> str:
     Prompt.setup()
-
-    input = Prompt.render(
-        path=Path("resources/prompts/generate-html-input.j2"),
-        strict=True,
-        html_page=html_page,
-        instructions=instructions,
-        context=context,
-    )
 
     agent_instructions = Prompt.render(
         path=Path("resources/prompts/generate-html-instructions.j2"),
@@ -23,16 +18,16 @@ async def generate_content(html_page: str, instructions: str, context: str) -> s
         name="html_generator",
         model="o4-mini",
         instructions=agent_instructions,
+        output_type=OutputSchema,
     )
-
-    # Mock
-    import asyncio
-
-    await asyncio.sleep(5)
-    return "Mocked response"
 
     response = await Runner.run(
         starting_agent=html_generator,
-        input=[{"role": "user", "content": input}],
+        input=[{"role": "user", "content": instructions}],
+        context=HTMLContext(
+            html_source=html_page,
+            html_context=context,
+        ),
     )
-    return response.final_output
+    output = response.final_output_as(OutputSchema)
+    return render_component(output.component)

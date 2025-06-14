@@ -6,7 +6,7 @@ from fastapi import status as s
 from genui.settings import Settings
 
 from . import apps
-from .dependencies import cors
+from .dependencies import cors, openai_key
 
 
 def create_app() -> FastAPI:
@@ -14,6 +14,7 @@ def create_app() -> FastAPI:
     app = FastAPI()
 
     cors.init_app(app, settings)
+    openai_key.set_openai_key(settings)
     apps.init_app(app)
 
     with contextlib.suppress(ModuleNotFoundError):
