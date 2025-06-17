@@ -21,7 +21,7 @@ COPY pyproject.toml uv.lock .python-version ./
 COPY genui genui
 COPY resources resources
 # install pinned, production-only deps
-RUN uv sync --no-install-project --no-dev --frozen
+RUN uv sync
 
 # ---------------------------
 # 2.1) Run tests in app (with debugpy)
